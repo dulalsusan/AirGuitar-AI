@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Guitar Gesture Player</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="/">STRING<span>SYNC</span></a>
+        <span class="live-label"><span class="live-dot"></span> CAMERA-POWERED</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">PLAY WITH YOUR HANDS</p>
+        <h1>Your next chord<br><em>is in your hands.</em></h1>
+        <p class="intro-copy">Hold up a gesture and let the camera turn it into music.</p>
+      </section>
+
+      <section class="player-layout" aria-label="Guitar gesture player">
+        <div class="camera-card">
+          <div class="camera-header">
+            <div>
+              <p class="card-eyebrow">LIVE CAMERA</p>
+              <h2>Gesture stage</h2>
+            </div>
+            <span id="camera-indicator" class="camera-indicator">OFFLINE</span>
+          </div>
+          <div class="video-wrap">
+            <video id="camera" autoplay playsinline muted></video>
+            <canvas id="frame-canvas" hidden></canvas>
+            <div id="camera-placeholder" class="camera-placeholder">
+              <div class="camera-icon" aria-hidden="true">⌁</div>
+              <p>Your camera preview will appear here</p>
+              <span>Allow camera access to get started</span>
+            </div>
+            <div class="video-overlay">
+              <span id="detection-pill" class="detection-pill">WAITING FOR CAMERA</span>
+              <span class="scan-corner corner-tl"></span>
+              <span class="scan-corner corner-tr"></span>
+              <span class="scan-corner corner-bl"></span>
+              <span class="scan-corner corner-br"></span>
+            </div>
+          </div>
+          <div class="camera-actions">
+            <p id="status-message" role="status">Start the camera and show a hand.</p>
+            <button id="camera-button" class="primary-button" type="button">Start camera <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <aside class="chord-panel">
+          <p class="card-eyebrow">YOUR CHORD</p>
+          <div id="chord-display" class="chord-display" aria-live="polite">—</div>
+          <p id="chord-name" class="chord-name">Waiting for gesture</p>
+          <div class="divider"></div>
+          <div class="finger-row">
+            <span>FINGERS DETECTED</span>
+            <strong id="finger-count">—</strong>
+          </div>
+          <p class="mapping-title">GESTURE GUIDE</p>
+          <div class="mapping-list">
+            <div class="mapping-item"><span class="finger-icon">☝</span><span>1 finger</span><strong>C Major</strong></div>
+            <div class="mapping-item"><span class="finger-icon">✋</span><span>3 fingers</span><strong>F Major</strong></div>
+            <div class="mapping-item"><span class="finger-icon">✋</span><span>5 fingers</span><strong>G Major</strong></div>
+          </div>
+          <p class="hold-note">Hold a supported gesture steady for a moment to play. Change or remove your hand before triggering it again.</p>
+        </aside>
+      </section>
+      <footer>BUILT FOR THE JOY OF MAKING MUSIC <span>·</span> C · F · G</footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

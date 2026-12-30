@@ -1,0 +1,109 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #111827;
+  color: #f5f2e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 82% 23%, #1b2b36 0, transparent 38%), #111827;
+}
+
+button { font: inherit; }
+
+.app { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+.topbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff14;
+}
+
+.brand { color: #f5f2e9; font-size: 15px; font-weight: 700; letter-spacing: .16em; text-decoration: none; }
+.brand span { color: #c5a36d; }
+.live-label, .eyebrow, .card-eyebrow, .camera-indicator, .mapping-title, footer, .finger-row > span {
+  font-family: Consolas, "Courier New", monospace;
+  letter-spacing: .12em;
+  font-size: 10px;
+}
+.live-label { color: #aeb8b6; }
+.live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #71be91; box-shadow: 0 0 12px #71be9177; }
+
+.intro { padding: 48px 0 34px; }
+.eyebrow { color: #c5a36d; margin: 0 0 15px; }
+h1 { margin: 0; font-size: clamp(40px, 6vw, 63px); line-height: 1.08; letter-spacing: -.045em; }
+h1 em { font-family: Georgia, serif; color: #c5a36d; font-weight: 600; }
+.intro-copy { color: #9da9ad; font-size: 14px; margin: 15px 0 0; }
+
+.player-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, .75fr); gap: 20px; }
+.camera-card, .chord-panel { border: 1px solid #ffffff16; background: #192330; border-radius: 12px; }
+.camera-card { padding: 20px; }
+.camera-header { display: flex; justify-content: space-between; align-items: center; padding: 0 1px 17px; }
+.card-eyebrow { margin: 0 0 6px; color: #85969d; }
+h2 { font-size: 16px; margin: 0; font-weight: 600; }
+.camera-indicator { border: 1px solid #ffffff22; color: #91a0a5; border-radius: 99px; padding: 7px 10px; font-size: 9px; }
+.camera-indicator.online { color: #8bd1a2; border-color: #71be9155; }
+.video-wrap { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; background: #0e151d; border-radius: 8px; }
+video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.camera-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a2afb1; text-align: center; background: radial-gradient(ellipse, #1d2b37, #111923 75%); }
+.camera-placeholder p { margin: 9px 0 5px; font-size: 13px; }
+.camera-placeholder span { color: #718188; font-size: 11px; }
+.camera-icon { color: #c5a36d; font-size: 35px; transform: rotate(90deg); }
+.video-overlay { position: absolute; inset: 12px; pointer-events: none; }
+.detection-pill { display: inline-block; padding: 6px 9px; border-radius: 5px; color: #c5a36d; background: #0e151dcc; font: 9px Consolas, "Courier New", monospace; letter-spacing: .08em; }
+.scan-corner { position: absolute; width: 15px; height: 15px; border-color: #c5a36d; opacity: .8; }
+.corner-tl { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+.corner-tr { top: 0; right: 0; border-top: 1px solid; border-right: 1px solid; }
+.corner-bl { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
+.corner-br { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+.camera-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 17px; }
+.camera-actions p { color: #9ca9ad; margin: 0; font-size: 12px; line-height: 1.5; }
+.primary-button { flex: 0 0 auto; border: 0; border-radius: 6px; color: #141a1d; background: #d3b47f; padding: 11px 14px; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, transform .15s; }
+.primary-button:hover { background: #e2c796; transform: translateY(-1px); }
+.primary-button:disabled { opacity: .6; cursor: wait; transform: none; }
+.primary-button span { padding-left: 10px; }
+
+.chord-panel { padding: 23px; }
+.chord-display { color: #d3b47f; font-family: Georgia, serif; font-size: 88px; line-height: 1.1; margin: 22px 0 2px; }
+.chord-name { min-height: 20px; margin: 0; color: #98a7aa; font-size: 13px; }
+.divider { height: 1px; margin: 22px 0 18px; background: #ffffff17; }
+.finger-row { display: flex; justify-content: space-between; align-items: center; }
+.finger-row > span, .mapping-title { color: #86969b; font-size: 9px; }
+.finger-row strong { font-family: Consolas, "Courier New", monospace; font-size: 15px; font-weight: 500; color: #e8e4d9; }
+.mapping-title { margin: 23px 0 11px; }
+.mapping-list { display: grid; gap: 8px; }
+.mapping-item { display: grid; grid-template-columns: 25px 1fr auto; align-items: center; border: 1px solid #ffffff12; border-radius: 6px; background: #ffffff04; padding: 9px 10px; color: #aab4b4; font-size: 11px; }
+.mapping-item strong { color: #e6e2d9; font-size: 11px; font-weight: 600; }
+.finger-icon { color: #d0b07b; font-size: 15px; }
+.hold-note { color: #78878d; font-size: 10px; line-height: 1.55; margin: 13px 0 0; }
+footer { color: #68787e; text-align: center; padding: 30px 0 22px; font-size: 9px; }
+footer span { color: #c5a36d; padding: 0 5px; }
+
+@media (max-width: 760px) {
+  .app { width: min(100% - 30px, 560px); }
+  .topbar { height: 68px; }
+  .intro { padding: 38px 0 27px; }
+  .player-layout { grid-template-columns: 1fr; }
+  .chord-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .chord-panel > .card-eyebrow, .chord-display, .chord-name, .divider { grid-column: 1 / -1; }
+  .chord-display { margin: 8px 0 0; font-size: 72px; }
+  .divider { margin: 14px 0; }
+  .finger-row { grid-column: 1 / -1; }
+  .mapping-title, .mapping-list, .hold-note { grid-column: 1 / -1; }
+  .mapping-title { margin-top: 19px; }
+}
+
+@media (max-width: 450px) {
+  .camera-card { padding: 14px; }
+  .camera-actions { align-items: flex-start; flex-direction: column; }
+  .primary-button { width: 100%; }
+}
